@@ -9,15 +9,15 @@ import (
 	"syscall"
 
 	pluginv1 "github.com/orchestra-mcp/gen-go/orchestra/plugin/v1"
-	"github.com/orchestra-mcp/sdk-go/plugin"
 	"github.com/orchestra-mcp/plugin-tools-prompts/internal"
 	"github.com/orchestra-mcp/plugin-tools-prompts/internal/storage"
+	"github.com/orchestra-mcp/sdk-go/plugin"
 )
 
 func main() {
-	builder := plugin.New("tools.tools-prompts").
+	builder := plugin.New("tools.prompts").
 		Version("0.1.0").
-		Description("tools-prompts tools plugin").
+		Description("Startup prompts and quick actions management plugin with 11 tools").
 		Author("Orchestra").
 		Binary("tools-prompts").
 		NeedsStorage("markdown")
@@ -43,7 +43,7 @@ func main() {
 	}()
 
 	if err := p.Run(ctx); err != nil {
-		log.Fatalf("tools.tools-prompts: %v", err)
+		log.Fatalf("tools.prompts: %v", err)
 	}
 }
 
